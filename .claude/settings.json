@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "gavrilovdm": {
+      "source": {
+        "source": "github",
+        "repo": "gavrilovdm/hub"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "hub@gavrilovdm": true
+  }
+}
