@@ -2,5 +2,11 @@
   "modules": {
     "git-flow": {},
     "claude-agent": {}
+  },
+  "kit": {
+    "version": "f3bb1191ce0732356828064664652773ac3e0a56",
+    "files": {
+      ".github/workflows/claude.yml": "fedd5a977801626a4a6f31229b82267c9c955a7a2807dbfad853e277e833f638"
+    }
   }
 }
