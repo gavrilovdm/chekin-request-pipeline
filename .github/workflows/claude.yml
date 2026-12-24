@@ -34,14 +34,23 @@ jobs:
           HUB_READ_TOKEN: ${{ secrets.HUB_READ_TOKEN }}
         run: git config --global url."https://x-access-token:${HUB_READ_TOKEN}@github.com/gavrilovdm/hub".insteadOf "https://github.com/gavrilovdm/hub"
 
+      - name: Install the hub plugin
+        # WORKAROUND: claude-code-action adds a marketplace only by git URL, and the managed settings'
+        # strictKnownMarketplaces accept only github sources (#249). Drop when the action takes owner/repo.
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          command -v claude >/dev/null || curl -fsSL https://claude.ai/install.sh | bash
+          claude plugin marketplace add gavrilovdm/hub || claude plugin marketplace update gavrilovdm
+          claude plugin install hub@gavrilovdm
+          claude plugin update hub@gavrilovdm
+          claude plugin list
+
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           additional_permissions: |
             actions: read
-          plugin_marketplaces: https://github.com/gavrilovdm/hub.git
-          plugins: hub@gavrilovdm
           claude_args: >-
             --max-turns 40
             --allowed-tools "Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*)${{ github.event.repository.private == true && vars.ROLE_RELEASE_APP_ID == '' && ',Bash(gh pr merge:*),Bash(gh pr close:*)' || '' }}"
-            --append-system-prompt "You run in GitHub Actions for gavrilovdm. Follow the hub router and skills. ${{ github.event.repository.private == true && vars.ROLE_RELEASE_APP_ID == '' && 'Before merging, wait for green CI (gh pr checks --watch), then merge with gh pr merge --merge --delete-branch in a separate call. Explain every merge or close in a PR comment.' || 'Never merge or close a PR: the owner does.' }} ${{ github.event.repository.private != true && 'This repository is public and hub is private: never quote hub files in a comment, commit or PR.' || '' }}"
+            --append-system-prompt "You run in GitHub Actions for gavrilovdm. Follow the hub router and skills. ${{ github.event.repository.private == true && vars.ROLE_RELEASE_APP_ID == '' && 'Before merging, wait for green CI (gh pr checks --watch), then merge with gh pr merge NUMBER --merge --delete-branch in a separate call, with the number of the PR and nothing else in that call. Explain every merge or close in a PR comment.' || 'Never merge or close a PR: the owner does.' }} ${{ github.event.repository.private != true && 'This repository is public and hub is private: never quote hub files in a comment, commit or PR.' || '' }}"
