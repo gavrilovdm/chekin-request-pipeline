@@ -4,9 +4,9 @@
     "claude-agent": {}
   },
   "kit": {
-    "version": "f3bb1191ce0732356828064664652773ac3e0a56",
+    "version": "5cce26007e7da74753edf1899977fc51cb607ada",
     "files": {
-      ".github/workflows/claude.yml": "fedd5a977801626a4a6f31229b82267c9c955a7a2807dbfad853e277e833f638"
+      ".github/workflows/claude.yml": "f28f6b6394cd66d05544173f9b3688fa0cd13306b9fab072f03f553a81deab69"
     }
   }
 }
